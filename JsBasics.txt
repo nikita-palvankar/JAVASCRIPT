@@ -1,0 +1,218 @@
+https://leetcode.com/problems/create-hello-world-function/
+
+
+
+## 🔹 Problem Summary
+
+You need to:
+
+* Create a function `createHelloWorld`
+* It should **return another function**
+* That returned function should **always return `"Hello World"`**, no matter what input is given ([LeetCode][1])
+
+---
+
+## ✅ JavaScript Solution (Expected on LeetCode)
+
+```javascript
+var createHelloWorld = function() {
+    return function(...args) {
+        return "Hello World";
+    }
+};
+```
+
+---
+
+## 💡 Explanation (Very Important)
+
+* `createHelloWorld()` → returns a **function**
+* That returned function:
+
+  * Can take any arguments (`...args`)
+  * But **ignores them**
+  * Always returns `"Hello World"` ([AlgoMonster][2])
+
+👉 This concept = **Closure / Higher-order function**
+
+## 🔥 Even Shorter (1-liner)
+
+```javascript
+var createHelloWorld = () => () => "Hello World";
+```
+
+---------------------------------------------------------------------------------------------------
+
+Here are **ALL concepts you should know** (properly structured 👇)
+
+# 🔥 1. Functions in JavaScript
+
+You must know:
+
+* How to declare functions
+* Functions are **first-class citizens** (very important)
+
+```javascript
+function greet() {
+    return "Hello";
+}
+```
+
+👉 Meaning: Functions can be:
+
+* Stored in variables
+* Passed as arguments
+* Returned from other functions
+
+---
+
+# 🔥 2. Function Returning Another Function (MOST IMPORTANT)
+
+This is the **main concept tested**
+
+```javascript
+function outer() {
+    return function inner() {
+        return "Hello World";
+    }
+}
+```
+
+👉 Here:
+
+* `outer()` → returns a function
+* That returned function executes later
+
+---
+
+# 🔥 3. Higher-Order Functions
+
+Definition:
+👉 A function that:
+
+* Takes another function as input OR
+* Returns a function
+
+This problem uses:
+✔ Returning a function
+
+---
+
+# 🔥 4. Arrow Functions (Modern JS)
+
+You should know both normal + arrow syntax
+
+```javascript
+// Normal
+var fn = function() {
+    return "Hello World";
+}
+
+// Arrow
+var fn = () => "Hello World";
+```
+
+👉 Final solution uses **arrow chaining**
+
+```javascript
+var createHelloWorld = () => () => "Hello World";
+```
+
+---
+
+# 🔥 5. Rest Parameters (`...args`)
+
+```javascript
+function test(...args) {
+    console.log(args);
+}
+```
+
+👉 Why used here?
+
+* Because LeetCode may pass any arguments
+* But we **ignore them**
+
+```javascript
+return function(...args) {
+    return "Hello World";
+}
+```
+
+---
+
+# 🔥 6. Ignoring Input Parameters
+
+Important interview concept:
+
+Even if function receives input:
+
+```javascript
+function(a, b, c)
+```
+
+👉 You can ignore it:
+
+```javascript
+function(a, b, c) {
+    return "Hello World";
+}
+```
+
+---
+
+# 🔥 7. Closures (Basic Idea)
+
+Even though not fully used here, you should know:
+
+👉 A closure means:
+
+* Inner function remembers variables from outer function
+
+Example:
+
+```javascript
+function outer() {
+    let msg = "Hello";
+    return function() {
+        return msg;
+    }
+}
+```
+
+---
+
+# 🔥 8. Execution Understanding (VERY IMPORTANT)
+
+```javascript
+var f = createHelloWorld();
+f();   // "Hello World"
+```
+
+👉 Flow:
+
+1. `createHelloWorld()` runs
+2. It returns a function
+3. That returned function is stored in `f`
+4. Calling `f()` gives output
+
+---
+
+# 🔥 9. Minimal Thinking (Problem Insight)
+
+What problem is asking:
+
+👉 “Return a function that always returns 'Hello World'”
+
+So simplest thinking:
+
+```javascript
+return function() {
+    return "Hello World";
+}
+```
+
+---------------------------------------------------------------------------------------------------
+
+
+
